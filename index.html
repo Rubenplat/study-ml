@@ -356,7 +356,7 @@ function save() { S.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringi
 load();
 
 /* sync via de werkbank (alleen als de site daar draait en je ingelogd bent) */
-let syncTimer = null, canSync = location.protocol.startsWith("http");
+let syncTimer = null, canSync = location.port === "4600"; // alleen via de werkbank
 function merge(a, b) {
   const out = { ...a, ...b };
   ["cards", "q", "read", "games"].forEach(k => {
