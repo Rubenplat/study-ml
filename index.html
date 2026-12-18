@@ -682,7 +682,7 @@ views.run = () => {
     <div class="qnav"><button class="btn" data-act="prevq" ${R.i ? "" : "disabled"}>Previous</button>
       ${R.i < n - 1 ? `<button class="btn primary" data-act="nextq">${answered || R.mode === "exam" ? "Next" : "Skip"}</button>` : `<button class="btn primary" data-act="finish">Finish test</button>`}</div>
   </div>
-  <p class="row" style="margin-top:16px"><button class="btn small" data-act="finish">Stop and see score</button><span class="muted">Keys: 1–4 or A–D to answer, Enter for next.</span></p></div>`;
+  <p class="row" style="margin-top:16px"><button class="btn small" data-act="finish">Stop and see score</button><span class="muted">Keys: 1–4 to answer, Enter for next.</span></p></div>`;
 };
 function finishRun() {
   const R = RUN; if (R.done) return;
@@ -848,7 +848,7 @@ document.addEventListener("keydown", e => {
   if (e.target.matches("input,textarea")) return;
   const { view } = parse();
   if (view === "run" && RUN && !RUN.done) {
-    const k = e.key.toUpperCase(); const n = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : LETTERS.indexOf(k);
+    const k = e.key; const n = "1234".indexOf(k);
     if (n >= 0 && k.length === 1) { $$(".opt")[n]?.click(); e.preventDefault(); }
     else if (e.key === "Enter" || e.key === "ArrowRight") { $('[data-act="nextq"]')?.click() ; }
     else if (e.key === "ArrowLeft") $('[data-act="prevq"]')?.click();
